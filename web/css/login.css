@@ -1,0 +1,188 @@
+:root{
+  --bg:#eef2fb; --card:#ffffff; --ink:#0b1b3f; --muted:#64708a; --line:#dde4f2;
+  --field:#f6f8fd; --primary:#1d5fd6; --navy:#0b2a63; --navy2:#0f3a86; --accent:#60a5fa;
+  --danger:#dc2626; --ok:#16a34a; --seg:#e8edf8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="light"]){
+    --bg:#070f24; --card:#0d1a38; --ink:#eaf0ff; --muted:#9aa8c7; --line:#1d2c52;
+    --field:#0a1530; --seg:#0a1530; --primary:#3b7cf0; color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#070f24; --card:#0d1a38; --ink:#eaf0ff; --muted:#9aa8c7; --line:#1d2c52;
+  --field:#0a1530; --seg:#0a1530; --primary:#3b7cf0; color-scheme:light;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.shell{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;gap:28px;padding:20px;min-height:100vh}
+
+/* left panel */
+.hero{position:relative;overflow:hidden;border-radius:24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:32px;
+  background:radial-gradient(900px 500px at 110% -10%,#1d5fd6 0,transparent 60%),radial-gradient(600px 400px at -10% 110%,#2563eb55 0,transparent 60%),linear-gradient(160deg,#0b2a63,#071a40)}
+.hero svg.deco{position:absolute;right:-40px;top:90px;width:340px;opacity:.14;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;position:relative}
+.brand .logo{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.brand b{color:var(--accent);font-weight:800}
+.hero h1{font-size:clamp(30px,3.4vw,44px);line-height:1.1;margin:10px 0 14px;font-weight:700;letter-spacing:-.02em}
+.hero p{margin:0;color:#c8d6f5;line-height:1.6;max-width:420px;font-size:15px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#bcd0fa;font-weight:600}
+.stats{display:flex;gap:28px;margin-top:28px;padding-top:22px;border-top:1px solid #ffffff26}
+.stats strong{display:block;font-size:26px;font-weight:700}
+.stats span{font-size:12px;color:#aebfe6}
+.hero-body{position:relative}
+
+/* right panel */
+.main{display:flex;flex-direction:column;padding:8px 24px}
+.top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.top a{color:var(--muted);text-decoration:none;text-transform:none;letter-spacing:0;font-size:13px}
+.center{margin:auto;width:100%;max-width:560px;padding:24px 0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);font-weight:700}
+h2{font-size:34px;margin:8px 0 8px;letter-spacing:-.02em;font-weight:800}
+.sub{color:var(--muted);margin:0 0 24px;font-size:15px}
+.card{background:var(--card);border-radius:20px;padding:26px;box-shadow:0 6px 24px rgba(15,40,100,.08);border:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--seg);padding:6px;border-radius:14px;margin-bottom:20px}
+.seg button{border:0;background:transparent;padding:11px;border-radius:10px;font:inherit;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(15,40,100,.12)}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 7px}
+.field{position:relative;margin-bottom:16px}
+.field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.field input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:0 44px 0 42px;font:inherit;font-size:14px;outline:none;transition:.15s}
+.field input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #1d5fd62e;background:var(--card)}
+.field .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);left:auto;border:0;background:none;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.field .eye svg{position:static;transform:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opts{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin:4px 0 20px}
+.opts label{display:flex;gap:8px;align-items:center;margin:0;font-weight:500;color:var(--muted)}
+.opts a,.link{color:var(--primary);font-weight:700;text-decoration:none;cursor:pointer}
+.btn{width:100%;height:50px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:15px;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:#1d5fd6;box-shadow:0 8px 20px rgba(29,95,214,.28);transition:.15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.alt{text-align:center;font-size:14px;color:var(--muted);margin:20px 0 0}
+.msg{display:none;margin-top:14px;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600}
+.msg.err{display:block;background:#dc26261a;color:var(--danger)}
+.msg.ok{display:block;background:#16a34a1a;color:var(--ok)}
+.secure{display:flex;gap:8px;justify-content:center;align-items:center;font-size:12px;color:var(--muted);margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.foot{font-size:12px;color:var(--muted);text-align:center}
+.view{display:none}.view.active{display:block}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;padding:12px}
+  .hero{min-height:300px;padding:24px}
+  .stats{gap:18px}.main{padding:8px 4px}
+  .row2{grid-template-columns:1fr}
+}
+
+/* Hero panel with illustration */
+.hero{
+  background:#faf0d7 url("../image/loginSignup1-image.jpg") center / cover no-repeat;
+  color:#18327b;
+}
+.hero svg.deco{display:none}               /* remove the old building icon */
+
+.brand{
+  color:#18327b;
+  background:rgba(250,240,215,.85);
+  padding:8px 14px 8px 8px;
+  border-radius:14px;
+  align-self:flex-start;
+}
+.brand .logo{background:#152654}
+.brand .logo svg{fill:#fff}
+
+/* put the text on a cream card so it stays readable over the artwork */
+.hero-body{
+  background:rgba(255, 255, 255, 0.92);
+  border-radius:18px;
+  padding:22px 24px;
+  backdrop-filter:blur(4px);
+}
+.hero h1{color:#18327b}
+.hero p{color:#18327b}
+.tag{color:#2a4387}
+.stats{border-top:1px solid rgba(31,77,44,.2)}
+.stats strong{color:#18327b}
+.stats span{color:#2a4387}
+
+.shell{
+  grid-template-columns:minmax(320px,5fr) minmax(420px,6fr);
+  max-width:1280px;          /* stops the layout stretching on wide screens */
+  margin:0 auto;             /* keeps the whole layout centered */
+}
+
+.main{padding:8px 32px}
+
+.center{
+  margin:auto 0;             /* vertical centering only, no sideways centering */
+  max-width:none;            /* let the form use the column width */
+}
+
+
+/* Right side: no card, form sits directly on the page */
+.card{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  padding:0;
+  border-radius:0;
+}
+
+/* inputs get a white fill so they stand out from the page background */
+.field input{
+  background:#fff;
+  color:#111827;
+  -webkit-text-fill-color:#111827;
+  caret-color:#111827;
+}
+.field input:focus{
+  background:#fff;
+  color:#111827;
+  -webkit-text-fill-color:#111827;
+}
+.field input::placeholder{
+  color:#94a3b8;
+  -webkit-text-fill-color:#94a3b8;
+  opacity:1;
+}
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#111827;
+  box-shadow:0 0 0 1000px #fff inset;
+  transition:background-color 5000s ease-in-out 0s;
+}
+
+/* the Student/Volunteer toggle keeps a visible track */
+.seg{background:var(--seg)}
+
+.btn{
+  background:#18327b;
+  box-shadow:0 8px 20px rgba(24,50,123,.28);
+}
+
+/* Logo: same as dashboard sidebar */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#0b2a5b;
+  color:#fff;
+  font-size:20px;
+  font-weight:800;
+  padding:8px 16px 8px 8px;
+  border-radius:14px;
+  align-self:flex-start;
+}
+.brand span{color:#7db2ff}
+.brand i{
+  background:#fff;
+  color:#1d5fd1;
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-style:normal;
+}
